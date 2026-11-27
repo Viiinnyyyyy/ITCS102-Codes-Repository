@@ -8,7 +8,7 @@ GAME_TITLE = "Snake"
 CELL_SIZE = 50        # size of one square, in pixels
 GRID_WIDTH = 49     # how many squares across
 GRID_HEIGHT = 43       # how many squares down
-SPEED = 8                # moves per second: higher = faster snake
+SPEED = 10               # moves per second: higher = faster snake
 START_LENGTH = 2         # how long the snake is at the start
 POINTS_PER_FOOD = 1      # score for each food eaten
 GROW_PER_FOOD = 1        # how many squares the snake grows per food

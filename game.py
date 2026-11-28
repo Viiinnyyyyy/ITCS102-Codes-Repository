@@ -6,8 +6,8 @@ import pygame
 # ============================================================
 GAME_TITLE = "Snake"
 CELL_SIZE = 15       # size of one square, in pixels
-GRID_WIDTH = 80       # how many squares across
-GRID_HEIGHT = 50   # how many squares down
+GRID_WIDTH = 50      # how many squares across
+GRID_HEIGHT = 30   # how many squares down
 SPEED = 6              # moves per second: higher = faster snake
 START_LENGTH = 2         # how long the snake is at the start
 POINTS_PER_FOOD = 1      # score for each food eaten

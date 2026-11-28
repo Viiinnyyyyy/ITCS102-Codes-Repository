@@ -15,7 +15,7 @@ GROW_PER_FOOD = 1        # how many squares the snake grows per food
 WALLS_KILL = True        # False = snake goes through walls to the other side
 LEVEL_NAMES = ["Easy", "Normal", "Hard", "Extreme", "God Mode"]
 LEVEL_SIZE = 10
-SPEED_INCREASE = 30
+SPEED_INCREASE = 5
 
 # Colors are (red, green, blue), each from 0 to 255
 BACKGROUND_COLOR = (20, 24, 38)

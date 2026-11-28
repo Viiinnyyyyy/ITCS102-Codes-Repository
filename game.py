@@ -5,7 +5,7 @@ import pygame
 #  PART 1: GAME SETTINGS  (safe to change: start here!)
 # ============================================================
 GAME_TITLE = "Snake"
-CELL_SIZE = 50        # size of one square, in pixels
+CELL_SIZE = 15       # size of one square, in pixels
 GRID_WIDTH = 50     # how many squares across
 GRID_HEIGHT = 80      # how many squares down
 SPEED = 6              # moves per second: higher = faster snake

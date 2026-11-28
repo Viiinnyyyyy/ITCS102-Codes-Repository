@@ -6,13 +6,16 @@ import pygame
 # ============================================================
 GAME_TITLE = "Snake"
 CELL_SIZE = 50        # size of one square, in pixels
-GRID_WIDTH = 49     # how many squares across
-GRID_HEIGHT = 43       # how many squares down
-SPEED = 10               # moves per second: higher = faster snake
+GRID_WIDTH = 50     # how many squares across
+GRID_HEIGHT = 80      # how many squares down
+SPEED = 2              # moves per second: higher = faster snake
 START_LENGTH = 2         # how long the snake is at the start
 POINTS_PER_FOOD = 1      # score for each food eaten
 GROW_PER_FOOD = 1        # how many squares the snake grows per food
 WALLS_KILL = True        # False = snake goes through walls to the other side
+LEVEL_NAMES = ["Easy", "Normal", "Hard", "Extreme", "God Mode"]
+LEVEL_SIZE = 10
+SPEED_INCREASE = 2
 
 # Colors are (red, green, blue), each from 0 to 255
 BACKGROUND_COLOR = (20, 24, 38)
@@ -70,7 +73,7 @@ def draw_text(text, y):
     screen.blit(image, (WIDTH // 2 - image.get_width() // 2, y))
 
 
-def draw_game(snake, food, score):
+def draw_game(snake, food, score, high_score, level):
     """Draw the background, grid, food, snake and score."""
     screen.fill(BACKGROUND_COLOR)
     for x in range(0, WIDTH, CELL_SIZE):                 # grid lines
@@ -81,13 +84,17 @@ def draw_game(snake, food, score):
     for part in snake[1:]:
         draw_square(part, SNAKE_COLOR)
     draw_square(snake[0], HEAD_COLOR)
-    draw_text("Score: " + str(score), 10)
+    draw_text("Score: " + str(score) + "   Best: " + str(high_score), 10)
+    draw_text("Level: " + LEVEL_NAMES[level], 40)
 
 
 # ============================================================
 #  PART 4: THE GAME LOOP  (events -> update -> draw)
 # ============================================================
 snake, direction, food, score, grow = new_game()
+current_speed = SPEED
+level = 0
+high_score = 0
 game_over = False
 running = True
 
@@ -100,6 +107,8 @@ while running:
             if game_over:
                 if event.key == pygame.K_r:                  # R = play again
                     snake, direction, food, score, grow = new_game()
+                    current_speed = SPEED
+                    level = 0
                     game_over = False
                 elif event.key == pygame.K_q:                # Q = quit
                     running = False
@@ -133,18 +142,25 @@ while running:
                 score = score + POINTS_PER_FOOD
                 grow = grow + GROW_PER_FOOD
                 food = place_food(snake)
-                SPEED += 1
+                new_level = min(score // LEVEL_SIZE, len(LEVEL_NAMES) - 1)
+                if new_level != level:
+                    level = new_level
+                    current_speed = SPEED + level * SPEED_INCREASE
+                if score > high_score:
+                    high_score = score
+               
             if grow > 0:
-                grow = grow - 1                              # keep the tail: snake grows
+                grow = grow - 1  # keep the tail: snake grows
+ 
             else:
                 snake.pop()                                  # remove the tail: same length
 
     # ---- 3. DRAW: paint the new frame ----
-    draw_game(snake, food, score)
+    draw_game(snake, food, score, high_score, level)
     if game_over:
         draw_text("GAME OVER", HEIGHT // 2 - 40)
         draw_text("Score: " + str(score) + "   R = play again   Q = quit", HEIGHT // 2)
     pygame.display.flip()
-    clock.tick(SPEED)
+    clock.tick(current_speed)
 
 pygame.quit()

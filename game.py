@@ -8,14 +8,14 @@ GAME_TITLE = "Snake"
 CELL_SIZE = 50        # size of one square, in pixels
 GRID_WIDTH = 50     # how many squares across
 GRID_HEIGHT = 80      # how many squares down
-SPEED = 2              # moves per second: higher = faster snake
+SPEED = 6              # moves per second: higher = faster snake
 START_LENGTH = 2         # how long the snake is at the start
 POINTS_PER_FOOD = 1      # score for each food eaten
 GROW_PER_FOOD = 1        # how many squares the snake grows per food
 WALLS_KILL = True        # False = snake goes through walls to the other side
 LEVEL_NAMES = ["Easy", "Normal", "Hard", "Extreme", "God Mode"]
 LEVEL_SIZE = 10
-SPEED_INCREASE = 2
+SPEED_INCREASE = 30
 
 # Colors are (red, green, blue), each from 0 to 255
 BACKGROUND_COLOR = (20, 24, 38)

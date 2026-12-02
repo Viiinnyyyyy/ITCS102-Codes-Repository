@@ -3,18 +3,9 @@ def loop(numbers):
         for l in range(i+1):
             print("*", end=" ")
         print()
-
-loop(10)
-loop(3)
-loop(2)
-
+        
 def students(name, age, course):
     print(f"This is {name} he is {age} y/o from the {course} department")
-
-
-students("Vince", 18, "BSIT\n")
-students("King", 18, "BSIT\n")
-students("JP", 18, "BSIT\n")
 
 def sum(x,y):
     return x+y
@@ -35,6 +26,3 @@ def box(size):
             else:
                 print(" ", end=" ")
         print()
-
-box(12)
-box(8)

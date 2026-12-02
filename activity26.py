@@ -12,4 +12,5 @@ while True:
     print("4- FACTORIAL")
     print("5 - EXIT")
     print("")
+    break
     
